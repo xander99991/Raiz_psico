@@ -1,6 +1,6 @@
 // ─────────────────────────────────────────────────────────────
 //  EQUIPO Y HORARIOS — edita aquí los psicólogos de RAÍZ
-//  • horario: día de la semana (1 = lunes … 6 = sábado) → horas de inicio
+//  • horario: día de la semana (1 = lunes … 6 = sábado, 0 = domingo) → horas de inicio
 //  • modalidadesPorDia (opcional): limita la modalidad en ciertos días
 //    (ej.: en línea entre semana y presencial los sábados)
 //  • foto: archivo en /public/img/equipo/ (cuadrada, ~800×800)
@@ -102,9 +102,9 @@ export const equipo: Psicologo[] = [
     experiencia: 7,
     senescyt: '1041-2017-1823543',
     modalidades: ['online', 'presencial-quito'],
-    // En línea entre semana · presencial los sábados
-    modalidadesPorDia: { 1: ['online'], 2: ['online'], 3: ['online'], 4: ['online'], 5: ['online'], 6: ['presencial-quito'] },
-    horario: { 1: h(18, 19), 2: h(18, 19), 3: h(18, 19), 4: h(18, 19), 5: h(18, 19), 6: h(11, 12) },
+    // En línea entre semana · presencial sábado y domingo
+    modalidadesPorDia: { 1: ['online'], 2: ['online'], 3: ['online'], 4: ['online'], 5: ['online'], 6: ['presencial-quito'], 0: ['presencial-quito'] },
+    horario: { 1: h(18, 19), 2: h(18, 19), 3: h(18, 19), 4: h(18, 19), 5: h(18, 19), 6: h(11, 12), 0: h(8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20) },
     color: 'agua',
     foto: '/img/equipo/jorge-paz.webp',
   },
@@ -170,6 +170,27 @@ export const equipo: Psicologo[] = [
     },
     color: 'celeste',
     foto: '/img/equipo/morelia-navarrete.webp',
+  },
+  {
+    id: 'jessica-nunez',
+    nombre: 'Jessica Núñez Romero',
+    titulo: 'Psicóloga clínica · Neuropsicóloga',
+    corriente: 'cognitivo-conductual',
+    frase: 'Entender cómo funciona tu mente es el primer paso para cuidarla.',
+    bio: 'Soy psicóloga clínica y magíster en Neuropsicología Clínica. Te ofrezco un acompañamiento cercano, ético y adaptado a lo que necesitas: psicoterapia para lo que estás viviendo y, si hace falta, evaluación y rehabilitación neuropsicológica para entender cómo están tu memoria, tu atención y tus funciones cognitivas. Tengo experiencia en salud mental, prevención de adicciones y trabajo comunitario con personas en situación de vulnerabilidad.',
+    temas: ['Evaluación neuropsicológica', 'Rehabilitación cognitiva', 'Ansiedad', 'Depresión', 'Adicciones', 'Evaluaciones'],
+    poblaciones: ['Adultos', 'Adultos mayores'],
+    formacion: [
+      'Psicología Clínica · Universidad Central del Ecuador',
+      'Magíster en Neuropsicología Clínica · Universidad de las Américas',
+    ],
+    experiencia: 6,
+    senescyt: '1040-2024-2859142',
+    destacado: 'Neuropsicología',
+    modalidades: ['online'],
+    horario: { 1: h(18, 19, 20), 2: h(18, 19, 20), 3: h(18, 19, 20), 4: h(18, 19, 20), 5: h(18, 19, 20) },
+    color: 'agua',
+    foto: '/img/equipo/jessica-nunez.webp',
   },
 ];
 

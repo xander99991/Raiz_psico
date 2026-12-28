@@ -7,7 +7,8 @@ import { equipo, modalidades, type Psicologo } from '@/lib/equipo';
 import { corrientes, getCorriente } from '@/lib/corrientes';
 import { Avatar } from './ui';
 
-const DIAS = ['', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const DIAS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+const orden = (a: number, b: number) => ((a + 6) % 7) - ((b + 6) % 7); // lunes primero, domingo al final
 
 function Modalidad({ p }: { p: Psicologo }) {
   if (p.modalidadesPorDia) {
@@ -16,7 +17,7 @@ function Modalidad({ p }: { p: Psicologo }) {
     return (
       <>
         {[...porMod.entries()].map(([m, ds]) => (
-          <span key={m} className="block">{modalidades[m as keyof typeof modalidades]} <span className="text-tinta/50">({ds.length >= 5 ? 'lun–vie' : ds.map((d) => DIAS[d].toLowerCase()).join(', ')})</span></span>
+          <span key={m} className="block">{modalidades[m as keyof typeof modalidades]} <span className="text-tinta/50">({ds.length === 5 && !ds.includes(0) && !ds.includes(6) ? 'lun–vie' : ds.sort(orden).map((d) => DIAS[d].toLowerCase()).join(', ')})</span></span>
         ))}
       </>
     );
@@ -50,7 +51,7 @@ export function EquipoGrid() {
         <AnimatePresence mode="popLayout">
           {lista.map((p) => {
             const c = getCorriente(p.corriente);
-            const dias = Object.keys(p.horario).map(Number).sort();
+            const dias = Object.keys(p.horario).map(Number).sort(orden);
             const horas = Object.values(p.horario).reduce((s, x) => s + x.length, 0);
             const extra = (p.complementarias ?? []).map((s) => getCorriente(s)?.nombre).filter(Boolean);
             return (

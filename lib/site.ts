@@ -10,8 +10,8 @@ export const site = {
   description:
     'Atención psicológica humana, consciente y contextual en Quito, Ambato y en línea. Agenda tu turno y conoce tu tarifa en un minuto.',
   email: 'raiz.psicologia@protonmail.com',
-  phoneDisplay: '098 107 3506',
-  whatsapp: '593981073506', // formato internacional sin "+"
+  phoneDisplay: '+593 96 128 8572',
+  whatsapp: '593961288572', // formato internacional sin "+"
   cities: 'Quito · Ambato · En línea',
   address: 'Dirección por confirmar — Quito y Ambato',
   social: {
