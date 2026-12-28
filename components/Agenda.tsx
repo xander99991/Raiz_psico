@@ -314,7 +314,7 @@ export function Agenda({ psicologoInicial }: { psicologoInicial?: string }) {
 }
 
 function Exito({ ok, fecha, hora, modalidad, nombre }: { ok: Confirmacion; fecha: string; hora: string; modalidad: Modalidad; nombre: string }) {
-  const texto = `Hola RAÍZ 🌱, soy ${nombre}. Acabo de reservar un turno para el ${formatLong(fecha)} a las ${hora} (${modalidades[modalidad]}) con ${ok.psychologist}. Código: ${ok.id.slice(-6).toUpperCase()}`;
+  const texto = `Hola RAÍZ, soy ${nombre}. Acabo de reservar un turno para el ${formatLong(fecha)} a las ${hora} (${modalidades[modalidad]}) con ${ok.psychologist}. Código: ${ok.id.slice(-6).toUpperCase()}`;
   function ics() {
     const start = new Date(`${fecha}T${hora}:00-05:00`);
     const end = new Date(start.getTime() + site.sessionMinutes * 60000);

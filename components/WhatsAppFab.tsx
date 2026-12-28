@@ -7,7 +7,7 @@ export function WhatsAppFab() {
   if (pathname.startsWith('/admin')) return null;
   return (
     <a
-      href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola RAÍZ 🌿 Vi su página web y quisiera información para agendar una cita. ¿Me pueden ayudar?')}`}
+      href={`https://wa.me/${site.whatsapp}?text=${encodeURIComponent('Hola RAÍZ, vi su página web y quisiera información para agendar una cita. ¿Me pueden ayudar?')}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Escríbenos por WhatsApp"
